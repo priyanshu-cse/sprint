@@ -13,6 +13,10 @@ void Logger::setLevel(LogLevel level)
 {
     currentLevel = level;
 }
+LogLevel Logger::getLevel()
+{
+    return currentLevel;
+}
 
 void Logger::log(LogLevel level, const string &message)
 {

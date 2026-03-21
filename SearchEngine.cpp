@@ -21,6 +21,11 @@ bool SearchEngine::fileExists(const string &path)
     return file.good();
 }
 
+string SearchEngine::getBasePath()
+{
+    return basePath;
+}
+
 vector<string> SearchEngine::searchInFiles(const string &word, Logger &logger)
 {
     logger.log(INFO, "Search started for word: " + word);          // log

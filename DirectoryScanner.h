@@ -11,6 +11,7 @@ class DirectoryScanner
 {
 public:
     vector<string> scanDirectory(const string &path, Logger &logger);
+    static bool isValidDirectory(const string &path);
 };
 
 #endif

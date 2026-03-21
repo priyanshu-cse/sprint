@@ -1,7 +1,25 @@
 #include "ConsoleUI.h"
 #include <iostream>
+#include "DirectoryScanner.h"
 
 using namespace std;
+
+string getLogLevelString(LogLevel level)
+{
+    switch (level)
+    {
+    case DEBUG:
+        return "DEBUG";
+    case INFO:
+        return "INFO";
+    case WARNING:
+        return "WARNING";
+    case FATAL:
+        return "FATAL";
+    default:
+        return "UNKNOWN";
+    }
+}
 
 ConsoleUI::ConsoleUI(const string &basePath) : engine(basePath)
 {
@@ -16,12 +34,16 @@ void ConsoleUI::start()
     while (true)
     {
         logger.log(DEBUG, "Displaying main menu"); // log
-
+        cout << "\n\n******************************************\n";
+        cout << "Current Directory: " << engine.getBasePath() << endl;
+        cout << "Current Log Level: "<< getLogLevelString(logger.getLevel()) << endl;
+        cout << "******************************************";
         cout << "\n------ Local Search Engine ------\n";
         cout << "1. Search word in files\n";
         cout << "2. Open file by path\n";
         cout << "3. Change base folder\n";
-        cout << "4. Exit\n";
+        cout << "4. Change log level\n"; // chnge
+        cout << "5. Exit\n";
         cout << "Choice: ";
 
         cin >> choice;
@@ -87,22 +109,74 @@ void ConsoleUI::start()
 
         case 3:
         {
-
             string newPath;
 
-            cout << "Enter new folder path: ";
+            cout << "Enter new base folder: ";
             cin >> newPath;
 
-            engine.setBasePath(newPath);
+            // change
+            if (DirectoryScanner::isValidDirectory(newPath))
+            {
+                engine.setBasePath(newPath);
+                cout << "Base path changed to:" << newPath << " Successfully\n";
+                logger.log(INFO, "Base path changed to: " + newPath);
+            }
+            else
+            {
+                cout << "Directory not found\n";
+                logger.log(WARNING, "Invalid directory: " + newPath);
+            }
 
-            cout << "Base folder updated successfully.\n";
+            break;
+        }
+        case 4:
+        {
+            int level;
 
-            logger.log(INFO, "Base path changed to: " + newPath); // log
+            cout << "\nSelect Log Level\n";
+            cout << "1 DEBUG\n";
+            cout << "2 INFO\n";
+            cout << "3 WARNING\n";
+            cout << "4 FATAL\n";
+            cout << "Choice: ";
+
+            cin >> level;
+
+            switch (level)
+            {
+            case 1:
+                logger.log(INFO, "Log level changed to DEBUG");
+                logger.setLevel(DEBUG);
+                cout << "Log level set to DEBUG\n";
+                break;
+
+            case 2:
+                logger.log(INFO, "Log level changed to INFO");
+                logger.setLevel(INFO);
+                cout << "Log level set to INFO\n";
+                break;
+
+            case 3:
+                logger.log(INFO, "Log level changed to WARNING");
+                logger.setLevel(WARNING);
+                cout << "Log level set to WARNING\n";
+                break;
+
+            case 4:
+                logger.log(INFO, "Log level changed to FATAL");
+                logger.setLevel(FATAL);
+                cout << "Log level set to FATAL\n";
+                break;
+
+            default:
+                cout << "Invalid level\n";
+                logger.log(WARNING, "Invalid log level selected");
+            }
 
             break;
         }
 
-        case 4:
+        case 5:
             cout << "Exiting program...\n";
             logger.log(INFO, "Program exiting normally"); // log
 
@@ -110,7 +184,7 @@ void ConsoleUI::start()
 
         default:
             logger.log(WARNING, "Invalid menu option selected"); // log
-            
+
             cout << "Invalid option. Please try again.\n";
         }
     }

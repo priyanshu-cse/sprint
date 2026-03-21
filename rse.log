@@ -1,0 +1,60 @@
+[INFO] Program started
+[DEBUG] Displaying main menu
+[INFO] User selected option: 1
+[INFO] Search started for word: this
+[DEBUG] Searching in base directory: C:\DEMO
+[DEBUG] Scanning directory: C:\DEMO
+[DEBUG] File discovered: C:\DEMO/demo.txt
+[DEBUG] File discovered: C:\DEMO/demo2.txt
+[DEBUG] Entering subdirectory: C:\DEMO/SUB
+[DEBUG] Scanning directory: C:\DEMO/SUB
+[DEBUG] File discovered: C:\DEMO/SUB/sub.txt
+[DEBUG] Opening file: C:\DEMO/demo.txt
+[INFO] Match found in file: C:\DEMO/demo.txt
+[DEBUG] Opening file: C:\DEMO/demo2.txt
+[INFO] Match found in file: C:\DEMO/demo2.txt
+[DEBUG] Opening file: C:\DEMO/SUB/sub.txt
+[INFO] Match found in file: C:\DEMO/SUB/sub.txt
+[INFO] Search completed. Matches found: 3
+[INFO] Opening file for display: C:\DEMO/demo.txt
+[INFO] File displayed successfully: C:\DEMO/demo.txt
+[DEBUG] Displaying main menu
+[INFO] User selected option: 4
+[INFO] Program started
+[DEBUG] Displaying main menu
+[INFO] User selected option: 4
+[INFO] Program started
+[DEBUG] Displaying main menu
+[INFO] User selected option: 4
+[INFO] Log level changed to INFO
+[INFO] User selected option: 4
+[INFO] Log level changed to FATAL
+[DEBUG] Displaying main menu
+[INFO] User selected option: 4
+[INFO] Log level changed to INFO
+[INFO] User selected option: 1
+[INFO] Search started for word: this
+[INFO] Match found in file: C:\DEMO/demo.txt
+[INFO] Match found in file: C:\DEMO/demo2.txt
+[INFO] Match found in file: C:\DEMO/SUB/sub.txt
+[INFO] Search completed. Matches found: 3
+[INFO] Opening file for display: C:\DEMO/demo.txt
+[INFO] File displayed successfully: C:\DEMO/demo.txt
+[INFO] User selected option: 3
+[WARNING] Invalid directory: priy
+[INFO] User selected option: 1
+[INFO] Search started for word: this
+[INFO] Match found in file: C:\DEMO/demo.txt
+[INFO] Match found in file: C:\DEMO/demo2.txt
+[INFO] Match found in file: C:\DEMO/SUB/sub.txt
+[INFO] Search completed. Matches found: 3
+[INFO] Opening file for display: C:\DEMO/SUB/sub.txt
+[WARNING] File could not be opened: C:\DEMO/SUB/sub.txt
+[INFO] User selected option: 4
+[INFO] Log level changed to WARNING
+[WARNING] File could not be opened: ksjdhddj
+[WARNING] Invalid directory: efbjebfje
+[INFO] Program started
+[DEBUG] Displaying main menu
+[INFO] User selected option: 5
+[INFO] Program exiting normally

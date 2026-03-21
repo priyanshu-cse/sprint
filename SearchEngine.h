@@ -7,20 +7,21 @@
 
 using namespace std;
 
-class SearchEngine 
+class SearchEngine
 {
 
-    private:
-        string basePath;
+private:
+    string basePath;
 
-    public:
-        SearchEngine(const string &path);
+public:
+    SearchEngine(const string &path);
 
-        void setBasePath(const string &path);
+    void setBasePath(const string &path);
 
-        vector<string> searchInFiles(const string &word, Logger &logger);
+    vector<string> searchInFiles(const string &word, Logger &logger);
 
-        bool fileExists(const string &path);
+    bool fileExists(const string &path);
+    string getBasePath(); // change
 };
 
 #endif

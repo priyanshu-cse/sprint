@@ -50,3 +50,9 @@ vector<string> DirectoryScanner::scanDirectory(const string &path, Logger &logge
 
     return files;
 }
+
+bool DirectoryScanner::isValidDirectory(const string &path)
+{
+    struct stat st;
+    return (stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode));
+}

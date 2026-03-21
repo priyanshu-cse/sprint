@@ -21,6 +21,7 @@ public:
     Logger();
     void setLevel(LogLevel level);
     void log(LogLevel level, const string &message);
+    LogLevel getLevel();
 };
 
 #endif
